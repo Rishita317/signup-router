@@ -1,0 +1,22 @@
+hs_contact_id,email,hs_company_id,lifecycle_stage,hs_email_optout,hs_email_optout_at,original_source,created_at
+8437002669,m.ito@halcyonpay.example,8284921563,lead,false,,Product signup,2026-04-08 06:01:00
+5497875689,sam@northwind.example,9791111930,lead,false,,Product signup,2026-04-08 20:01:00
+4942684491,tara.kaur.dev@gmail.example,,lead,false,,Product signup,2026-04-09 06:01:00
+8681811926,jonas.berg@outlook.example,,lead,false,,Product signup,2026-04-09 20:01:00
+1231425529,lee.chen@quillhealth.example,5988658603,lead,false,,Product signup,2026-04-10 04:01:00
+9192001475,ana@getmercato.example,1688003310,lead,false,,Product signup,2026-04-10 12:01:00
+3754826944,ola@brightloop.example,2092975725,lead,false,,Product signup,2026-04-10 18:01:00
+7816819730,codewithzed@gmail.example,,lead,false,,Product signup,2026-04-10 22:01:00
+7458109812,pat.kim@orbitfreight.example,9589559870,lead,true,2026-04-12 09:30:00,Product signup,2026-04-11 08:01:00
+8328387463,mo.tests@yahoo.example,,lead,false,,Product signup,2026-04-11 14:01:00
+8544357318,dana.ross@latticeworks.example,3235051674,lead,false,,Product signup,2026-04-11 18:01:00
+4901023528,j.hale@rivalauth.example,7209314300,lead,false,,Product signup,2026-04-12 00:01:00
+1555557805,kai@pinewoodlabs.example,5254399379,lead,false,,Product signup,2026-04-12 04:01:00
+4835562840,priya.nair@oakridge.example,4347915594,lead,true,2025-06-03 14:10:00,Webinar,2025-05-20 16:00:00
+4337272822,e.wright@saltmarsh.example,2451316742,lead,false,,Product signup,2026-04-12 14:01:00
+6852909377,devtinker@outlook.example,,lead,false,,Product signup,2026-04-12 18:01:00
+2643700343,noor@gridline.example,2820082652,lead,false,,Product signup,2026-04-13 00:01:00
+7590068333,m.keller@veloce.example,1496657705,lead,false,,Product signup,2026-04-13 04:01:00
+4129066724,b.stone@amberly.example,8537890164,lead,false,,Product signup,2026-04-13 10:01:00
+5362266898,ivy@cobaltstudio.example,7997934714,lead,false,,Product signup,2026-04-13 20:01:00
+4075720541,theo@harborline.example,5835968734,lead,false,,Product signup,2026-04-14 00:01:00

@@ -1,0 +1,17 @@
+account_id,name,website,type,owner_id,created_date,last_modified
+001a03ead74cbcd,Halcyon Pay,halcyonpay.example,Prospect,005561d514f3c5c,2022-11-20,2023-07-29 08:00:00
+0011f06f2ef8682,Quarry Labs,quarrylabs.example,Former Customer,005561d514f3c5c,2023-02-14,2023-05-15 10:00:00
+0012d3d68f72d03,Amberly Retail,amberly.example,Prospect,005a43f2ae96011,2023-05-30,2024-04-22 17:00:00
+001968f3229fca9,"Halcyon Payments, Inc.",https://www.HalcyonPay.example/,Customer,0051564987170c8,2024-03-02,2024-07-23 17:00:00
+0015618ad94de33,Saltmarsh Bank plc,https://saltmarsh.example,Prospect,005d6127b65d136,2024-07-07,2025-03-25 16:00:00
+00178c49b9ef0ba,Lumen Clinics,https://lumenclinics.example,Customer,005a43f2ae96011,2024-09-30,2024-12-29 10:00:00
+001ac9125f801c2,Juniper Freight,juniperfreight.example,Prospect,0052054ad9f2a90,2025-01-09,2025-04-09 10:00:00
+0014afbab0f9aec,Quill Health,https://quillhealth.example,Prospect,0052054ad9f2a90,2025-02-14,2026-01-14 16:00:00
+00147e4977d5c66,Oakridge Analytics,https://oakridge.example,Prospect,005561d514f3c5c,2025-03-11,2025-12-07 10:00:00
+001061db11e9b33,Orbit Freight,orbitfreight.example,Prospect,005561d514f3c5c,2025-04-01,2025-08-14 12:00:00
+0018eac0551133c,Northwind Systems,http://northwind.example,Prospect,005cb34608ddbed,2025-06-10,2026-04-14 19:00:00
+001c70ee835a1c0,Latticeworks,https://latticeworks.example,Prospect,0051564987170c8,2025-08-19,2026-04-12 18:00:00
+0017c6749851a32,Fernway,https://fernway.example,Prospect,005a43f2ae96011,2025-09-01,2025-12-03 08:00:00
+001002e6b99e8e3,Pinewood Labs,pinewoodlabs.example,Prospect,005cb34608ddbed,2025-10-02,2026-04-15 00:00:00
+0013c51b7e14ffe,Veloce Mobility SpA,veloce.example,Prospect,005d6127b65d136,2025-11-20,2026-01-06 13:00:00
+001bcc1e3ae1aad,Tidemark Logistics GmbH,tidemark.example,Prospect,005d6127b65d136,2025-12-04,2026-04-12 23:00:00

@@ -1,0 +1,19 @@
+hs_company_id,name,domain,salesforce_account_id,created_at
+8284921563,Halcyon Pay,halcyonpay.example,001a03ead74cbcd,2022-11-18 10:00:00
+9791111930,Northwind,www.northwind.example,,2025-06-02 15:20:00
+4929115739,Fernway,fernway.example,0017c6749851a32,2025-08-28 09:00:00
+4271170336,Tidemark Logistics,tidemark.example,001bcc1e3ae1aad,2025-12-01 11:30:00
+5988658603,Quill Health,quillhealth.example,0014afbab0f9aec,2025-02-10 13:00:00
+1688003310,Mercato,getmercato.example,,2026-04-10 12:01:00
+2092975725,Brightloop,brightloop.example,,2026-04-10 18:01:00
+9589559870,Orbit Freight,orbitfreight.example,001061db11e9b33,2025-03-28 08:00:00
+3235051674,Latticeworks,latticeworks.example,001c70ee835a1c0,2025-08-15 17:00:00
+7209314300,RivalAuth,rivalauth.example,,2026-01-08 12:00:00
+4347915594,Oakridge Analytics,oakridge.example,00147e4977d5c66,2025-03-09 10:00:00
+5254399379,Pinewood Labs,pinewoodlabs.example,001002e6b99e8e3,2025-09-30 09:00:00
+2451316742,Saltmarsh Bank,saltmarsh.example,0015618ad94de33,2024-07-01 14:00:00
+2820082652,Gridline,gridline.example,,2026-04-13 00:01:00
+1496657705,Veloce Mobility,veloce.example,0013c51b7e14ffe,2025-11-18 16:00:00
+8537890164,Amberly,amberly.example,0012d3d68f72d03,2023-05-25 10:00:00
+7997934714,Cobalt Studio,cobaltstudio.example,,2026-04-13 20:01:00
+5835968734,Harborline,harborline.example,,2026-04-14 00:01:00

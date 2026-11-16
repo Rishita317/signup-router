@@ -1,0 +1,22 @@
+run_id,signup_email,input_domain,status,matched_domain,company_name,employee_count,hq_region,industry,match_confidence,source,source_fetched_at,enriched_at
+run_5b8a1dbd13,m.ito@halcyonpay.example,halcyonpay.example,enriched,halcyonpay.example,Halcyon Payments,1773,NA,Fintech,0.83,live,2026-04-08 06:03:00,2026-04-08 06:03:00
+run_ab95963368,sam@northwind.example,northwind.example,enriched,northwind.example,Northwind Systems,601,NA,Software,0.91,live,2026-04-08 20:03:00,2026-04-08 20:03:00
+run_b424479fdb,tara.kaur.dev@gmail.example,gmail.example,skipped,,,,,,,,,2026-04-09 06:03:00
+run_c2741451a5,jonas.berg@outlook.example,outlook.example,skipped,,,,,,,,,2026-04-09 20:03:00
+run_658193c9e0,lee.chen@quillhealth.example,quillhealth.example,enriched,quillhealth.example,Quill Health,2480,NA,Healthcare,0.88,live,2026-04-10 04:03:00,2026-04-10 04:03:00
+run_ee88566e67,ana@getmercato.example,getmercato.example,enriched,mercato.example,Mercato Group,9400,NA,Retail,0.93,live,2026-04-10 12:03:00,2026-04-10 12:03:00
+run_8023f86aac,ola@brightloop.example,brightloop.example,enriched,brightloopenergy.example,Brightloop Energy,2600,EU,Utilities,0.88,cache,2026-02-03 09:12:00,2026-04-10 18:03:00
+run_1521552232,codewithzed@gmail.example,gmail.example,skipped,,,,,,,,,2026-04-10 22:03:00
+run_782c8c23d4,pat.kim@orbitfreight.example,orbitfreight.example,enriched,orbitfreight.example,Orbit Freight,905,NA,Logistics,0.89,cache,2026-03-04 10:15:00,2026-04-11 08:03:00
+run_88187eb87f,mo.tests@yahoo.example,yahoo.example,skipped,,,,,,,,,2026-04-11 14:03:00
+run_5933fc74bb,dana.ross@latticeworks.example,latticeworks.example,enriched,latticeworks.example,Latticeworks,2094,NA,Software,0.95,live,2026-04-11 18:03:00,2026-04-11 18:03:00
+run_68493dda5f,J.Hale@RivalAuth.example,rivalauth.example,enriched,rivalauth.example,RivalAuth,145,NA,Software,0.96,live,2026-04-12 00:03:00,2026-04-12 00:03:00
+run_8040f77b93,kai@pinewoodlabs.example,pinewoodlabs.example,enriched,pinewoodlabs.example,Pinewood Labs,84,NA,Software,0.86,live,2026-04-12 04:03:00,2026-04-12 04:03:00
+run_10e2e8e81f,priya.nair@oakridge.example,oakridge.example,enriched,oakridge.example,Oakridge Analytics,331,NA,Software,0.97,live,2026-04-12 08:03:00,2026-04-12 08:03:00
+run_1db8389f17,e.wright@saltmarsh.example,saltmarsh.example,enriched,saltmarsh.example,Saltmarsh Bank,4817,EU,Banking,0.86,cache,2026-02-26 13:30:00,2026-04-12 14:03:00
+run_862de32f3a,devtinker@outlook.example,outlook.example,skipped,,,,,,,,,2026-04-12 18:03:00
+run_af8a23592f,noor@gridline.example,gridline.example,enriched,gridline.example,Gridline,37,EU,Software,0.91,live,2026-04-13 00:03:00,2026-04-13 00:03:00
+run_35f4310d20,m.keller@veloce.example,veloce.example,enriched,veloce.example,Veloce Mobility,1582,EU,Automotive,0.98,live,2026-04-13 04:03:00,2026-04-13 04:03:00
+run_cf1ec67c47,b.stone@amberly.example,amberly.example,enriched,amberly.example,Amberly Retail,10737,NA,Retail,0.86,cache,2026-01-21 08:00:00,2026-04-13 10:03:00
+run_0feb03647a,ivy@cobaltstudio.example,cobaltstudio.example,enriched,cobaltstudio.example,Cobalt Studio,22,NA,Media,0.92,live,2026-04-13 20:03:00,2026-04-13 20:03:00
+run_76b1a20d42,theo@harborline.example,harborline.example,enriched,harborline.example,Harborline,11,NA,Software,0.98,live,2026-04-14 00:03:00,2026-04-14 00:03:00

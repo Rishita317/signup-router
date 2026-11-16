@@ -1,0 +1,12 @@
+.venv/
+.cache/
+out/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.zip
+.DS_Store
+
+archive/

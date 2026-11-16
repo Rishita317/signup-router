@@ -1,0 +1,6 @@
+territory,rule,reps
+ENT-NA,employees >= 1000 and hq_region = NA,Ava Lindqvist;Ben Okafor
+ENT-EU,employees >= 1000 and hq_region = EU,Carla Mendes
+COM-NA,10 <= employees < 1000 and hq_region = NA,Dev Shah;Femi Adeyemi
+COM-EU,10 <= employees < 1000 and hq_region = EU,Gia Russo
+SELF-SERVE,"no company domain, or employees < 10",

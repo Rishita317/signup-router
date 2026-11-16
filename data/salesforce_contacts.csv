@@ -1,0 +1,6 @@
+contact_id,account_id,email,title,has_opted_out_of_email,opted_out_at,last_modified
+0038c6bb28105d3,001061db11e9b33,pat.kim@orbitfreight.example,Engineering Manager,false,,2026-02-10 11:00:00
+003f2ad7b72295e,001c70ee835a1c0,dana.ross@latticeworks.example,VP Engineering,true,2026-04-12 16:20:00,2026-04-12 16:20:00
+00375cd8bb8ee66,001002e6b99e8e3,kai@pinewoodlabs.example,CTO,false,,2026-02-12 10:00:00
+003edcbd34ba133,00147e4977d5c66,priya.nair@oakridge.example,Director of Platform,false,,2025-03-12 09:00:00
+003bd26bd61d147,0015618ad94de33,e.wright@saltmarsh.example,Head of Identity,false,,2026-03-30 15:00:00

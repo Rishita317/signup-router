@@ -1,0 +1,22 @@
+signup_id,signed_up_at,email,full_name,org_id
+sig_d426b290f4,2026-04-08 06:00:00,m.ito@halcyonpay.example,Mika Ito,org_2f2d176775
+sig_f668594636,2026-04-08 20:00:00,sam@northwind.example,Sam Patel,org_04fda0dbff
+sig_9910ceb7ea,2026-04-09 06:00:00,tara.kaur.dev@gmail.example,Tara Kaur,org_c7dc6c53ef
+sig_d6ea948346,2026-04-09 20:00:00,jonas.berg@outlook.example,Jonas Berg,org_03fd1d6554
+sig_79a45aef86,2026-04-10 04:00:00,lee.chen@quillhealth.example,Lee Chen,org_7757a28a17
+sig_cfde4f292f,2026-04-10 12:00:00,ana@getmercato.example,Ana Ruiz,org_cb47f728d7
+sig_a283b00147,2026-04-10 18:00:00,ola@brightloop.example,Ola Nowak,org_1ee02cee01
+sig_0d4895c8ce,2026-04-10 22:00:00,codewithzed@gmail.example,Zed Park,org_abbe6c0e4c
+sig_1686d20a7e,2026-04-11 08:00:00,pat.kim@orbitfreight.example,Pat Kim,org_26cb599dad
+sig_3b60be6158,2026-04-11 14:00:00,mo.tests@yahoo.example,Mo Ali,org_fbd1cf523f
+sig_e2ba646d32,2026-04-11 18:00:00,dana.ross@latticeworks.example,Dana Ross,org_ef56a812ad
+sig_0deb2c5c49,2026-04-12 00:00:00,J.Hale@RivalAuth.example,Jordan Hale,org_207293df20
+sig_31165258fc,2026-04-12 04:00:00,kai@pinewoodlabs.example,Kai Moreau,org_3aa23b3c37
+sig_36468e26a9,2026-04-12 08:00:00,priya.nair@oakridge.example,Priya Nair,org_9009e8b1f6
+sig_e7d79e4046,2026-04-12 14:00:00,e.wright@saltmarsh.example,Eve Wright,org_83a7fd4f0e
+sig_115b331bcb,2026-04-12 18:00:00,devtinker@outlook.example,Luca Bianchi,org_f93cff413a
+sig_ca67dc0cf8,2026-04-13 00:00:00,noor@gridline.example,Noor Haddad,org_1b12663d10
+sig_d552959d23,2026-04-13 04:00:00,m.keller@veloce.example,Mara Keller,org_4a934920c6
+sig_abf470b08c,2026-04-13 10:00:00,b.stone@amberly.example,Blake Stone,org_be418236cd
+sig_5ebbc9ce9d,2026-04-13 20:00:00,ivy@cobaltstudio.example,Ivy Tran,org_eb5a32ced7
+sig_d0675c2cd7,2026-04-14 00:00:00,theo@harborline.example,Theo Marsh,org_8ec30b1c54

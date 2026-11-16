@@ -1,0 +1,5 @@
+value,kind,reason,added_at
+j.hale@rivalauth.example,email,competitor,2026-01-08
+legal-hold.example,domain,legal hold,2025-11-02
+ops@quarrylabs.example,email,asked to be removed,2025-08-14
+info@northstar.example,email,hard bounce,2026-02-20

@@ -1,0 +1,9 @@
+user_id,name,role,territory,is_active,deactivated_on
+005a43f2ae96011,Ava Lindqvist,Account Executive,ENT-NA,true,
+0051564987170c8,Ben Okafor,Account Executive,ENT-NA,true,
+005d6127b65d136,Carla Mendes,Account Executive,ENT-EU,true,
+005561d514f3c5c,Dev Shah,Account Executive,COM-NA,true,
+0052054ad9f2a90,Erin Walsh,Account Executive,ENT-NA,false,2026-03-31
+005cb34608ddbed,Femi Adeyemi,Business Development Rep,COM-NA,true,
+0057de980b6ce1f,Gia Russo,Business Development Rep,COM-EU,true,
+005eea229370074,Marcus Reyes,Sales Development Manager,,true,

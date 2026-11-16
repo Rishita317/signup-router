@@ -1,0 +1,22 @@
+org_id,org_name,created_at,verified_domain,sso_connection,api_requests_7d
+org_2f2d176775,Halcyon Payments,2026-04-08 06:00:40,halcyonpay.example,none,18400
+org_04fda0dbff,Northwind,2026-04-08 20:00:40,,none,2100
+org_c7dc6c53ef,Fernway,2026-04-09 06:00:40,fernway.example,active,26900
+org_03fd1d6554,Tidemark,2026-04-09 20:00:40,tidemark.example,active,9800
+org_7757a28a17,Quill Health,2026-04-10 04:00:40,quillhealth.example,none,5400
+org_cb47f728d7,Mercato,2026-04-10 12:00:40,getmercato.example,none,310
+org_1ee02cee01,Brightloop,2026-04-10 18:00:40,,none,120
+org_abbe6c0e4c,Zed's project,2026-04-10 22:00:40,,none,40
+org_26cb599dad,Orbit Freight,2026-04-11 08:00:40,,none,1500
+org_fbd1cf523f,Mo's workspace,2026-04-11 14:00:40,,none,12
+org_ef56a812ad,Latticeworks,2026-04-11 18:00:40,latticeworks.example,active,14200
+org_207293df20,RivalAuth,2026-04-12 00:00:40,rivalauth.example,draft,900
+org_3aa23b3c37,Pinewood Labs,2026-04-12 04:00:40,,none,640
+org_9009e8b1f6,Oakridge Analytics,2026-04-12 08:00:40,oakridge.example,none,2800
+org_83a7fd4f0e,Saltmarsh Bank,2026-04-12 14:00:40,saltmarsh.example,active,11300
+org_f93cff413a,Luca's sandbox,2026-04-12 18:00:40,,none,25
+org_1b12663d10,Gridline,2026-04-13 00:00:40,,none,420
+org_4a934920c6,Veloce Mobility,2026-04-13 04:00:40,veloce.example,draft,4100
+org_be418236cd,Amberly,2026-04-13 10:00:40,,none,3300
+org_eb5a32ced7,Cobalt Studio,2026-04-13 20:00:40,,none,75
+org_8ec30b1c54,Harborline,2026-04-14 00:00:40,,none,260

@@ -1,0 +1,17 @@
+company_domain,fit_score,tier,scored_at,model_version
+amberly.example,85,A,2026-04-15 02:07:00,fit-v3
+brightloop.example,75,A,2026-04-15 02:07:00,fit-v3
+cobaltstudio.example,25,C,2026-04-15 02:07:00,fit-v3
+getmercato.example,85,A,2026-04-15 02:07:00,fit-v3
+gridline.example,35,C,2026-04-15 02:07:00,fit-v3
+halcyonpay.example,85,A,2026-04-15 02:07:00,fit-v3
+harborline.example,35,C,2026-04-15 02:07:00,fit-v3
+latticeworks.example,85,A,2026-04-15 02:07:00,fit-v3
+northwind.example,65,B,2026-04-15 02:07:00,fit-v3
+oakridge.example,65,B,2026-04-15 02:07:00,fit-v3
+orbitfreight.example,55,B,2026-04-15 02:07:00,fit-v3
+pinewoodlabs.example,50,B,2026-04-15 02:07:00,fit-v3
+quillhealth.example,85,A,2026-04-15 02:07:00,fit-v3
+rivalauth.example,50,B,2026-04-15 02:07:00,fit-v3
+saltmarsh.example,85,A,2026-04-15 02:07:00,fit-v3
+veloce.example,75,A,2026-04-15 02:07:00,fit-v3
