@@ -1,5 +1,16 @@
 # Plan: Part 1 — build the signup router
 
+> **Status: built and reviewed. This file is the original plan, corrected to match the final build.**
+> What changed after the first build (found by the independent reviewer subagent or by running the code):
+> - **Mercato is a `hold`, not `work`.** Cargo matched `mercato.example` for the signup's `getmercato.example`. The
+>   verified domain only proves who signed up, not that Cargo found the right company, so the match is not
+>   corroborated (same rule as Brightloop). Result: **11 work, 3 hold, 3 self_serve, 4 do_not_contact**, priorities 1..11.
+> - Cache ages and the Eve Wright touch were off by a day in the first draft; the code computes them from `ctx.now`
+>   (Brightloop 70, Amberly 83, Saltmarsh 47, Orbit Freight 41 days; Eve Wright 11 days ago). Corrected below.
+> - The exact order of the work rows is decided by the priority formula in `router/routing.py` (a judgment call, see
+>   `NOTES.md`). The order in the table in section 7 is the original hand estimate, so check `out/routing.csv` for the real one.
+> - Opt-out reasons now name the account owner who may still call. Owner and priority stay blank (Q1).
+
 ## Context
 
 `router/handler.py` and `router/route.py` are starter stubs that do nothing useful. Marcus Reyes, who runs
@@ -134,11 +145,13 @@ says the account still needs reassigning in Salesforce.
 hygiene problem he can't fix before noon.
 
 **D7. `hold` is reserved for conflicts a human must resolve, not for "we're unsure".**
-Two rows qualify in this snapshot: **Halcyon** (duplicate accounts, one of them a `Customer` — expansion,
+Three rows qualify in this snapshot: **Halcyon** (duplicate accounts, one of them a `Customer` — expansion,
 not SDR outbound, and two different owners) and **Brightloop** (three red flags at once: Cargo matched
-`brightloop.example` → `brightloopenergy.example`, from a **cache fetched 2026-02-03, 72 days stale**, and
+`brightloop.example` → `brightloopenergy.example`, from a **cache fetched 2026-02-03, 70 days stale**, and
 the org has no verified domain and 120 API requests — yet the nightly fit model scored it 75/tier A off that
-match, which would route a hobby project to an enterprise AE). Everything else gets a decision plus a caveat
+match, which would route a hobby project to an enterprise AE) and **Mercato** (Cargo matched `mercato.example`
+for the signup's `getmercato.example`; the verified domain does not corroborate the match, yet it sets the
+territory, owner and 85/A fit score). Everything else gets a decision plus a caveat
 in its reason. Keeping `hold` scarce is what makes it mean something.
 
 **D8. Rotation is deterministic: new accounts in a territory are ordered by `signed_up_at` and dealt
@@ -241,13 +254,13 @@ All of these are **present in this snapshot** — the list is derived from the d
 | E4 | Genuinely personal signups | Zed Park, Mo Ali, Luca Bianchi (12–40 API requests, no verified domain, no company) | `self_serve`, no owner, no sequence |
 | E5 | No fit score at all | Fernway, Tidemark (Cargo `skipped`) | rank on product signal; reason says the fit score is missing and why. **Never** treat missing as 0 |
 | E6 | Duplicate Salesforce accounts, conflicting type/owner | Halcyon (Prospect/Dev Shah + Customer/Ben Okafor) | `hold`; reason names both accounts and both owners |
-| E7 | Stale cached enrichment driving the fit score | Brightloop (cache 2026-02-03, 72d), Amberly (84d), Saltmarsh (48d), Orbit Freight (42d) | flag over 30 days; `hold` only when other signals also disagree (D7) |
+| E7 | Stale cached enrichment driving the fit score | Brightloop (cache 2026-02-03, 70d), Amberly (83d), Saltmarsh (47d), Orbit Freight (41d) | flag over 30 days; staleness alone never changes the action. `hold` comes from an uncorroborated domain mismatch (D7) |
 | E8 | `matched_domain` ≠ `input_domain` | Brightloop → brightloopenergy, Mercato → mercato | flag in the reason; it decided the employee count, so it decided the territory |
 | E9 | Inactive account owner | Quill Health → Erin Walsh (deactivated 2026-03-31) | territory rotation + "reassign in Salesforce" in the reason (D6) |
 | E10 | Opt-outs disagreeing between systems | Pat Kim (HubSpot opted out 2026-04-12, Salesforce says false, last touched 2026-02-10); Dana Ross (Salesforce opted out 2026-04-12, HubSpot false); Priya Nair (HubSpot opted out 2025-06-03) | an opt-out in **either** system wins; reason names the system, the date, and that the other system disagrees |
 | E11 | Missing HubSpot→Salesforce link though the account exists | Northwind (`salesforce_account_id` blank; account found by normalized website) | fall back to website match; flag the broken link |
 | E12 | Territory with no reps | `SELF-SERVE` (`reps` blank) | `self_serve`, owner blank — never invent a rep |
-| E13 | Already in an outbound sequence | Eve Wright (Apollo EU banking outbound, 2026-04-03 — 12 days ago), Kai Moreau (Apollo, Feb) | work, but the reason warns against double-enrolling |
+| E13 | Already in an outbound sequence | Eve Wright (Apollo EU banking outbound, 2026-04-03 — 11 days ago), Kai Moreau (Apollo, Feb) | work, but the reason warns against double-enrolling |
 | E14 | Right at a territory boundary | Harborline (11 employees vs the `< 10` self-serve cut) | follow RevOps' rule as written; priority sorts it last (open question Q2) |
 | E15 | Question the data can't answer | e.g. "what did they do in the product?" | say what is missing and which table would hold it — never invent |
 | E16 | Nulls from `NULLSTR ''` | blank `verified_domain`, `employee_count`, `hs_company_id` | treat as unknown, not as zero/false |
@@ -257,24 +270,24 @@ All of these are **present in this snapshot** — the list is derived from the d
 ### Expected routes, derived by hand from the CSVs
 
 I joined these from the raw CSVs before any code existed; the reviewer re-derives them independently. 21
-rows: **12 work, 2 hold, 3 self_serve, 4 do_not_contact.**
+rows: **11 work, 3 hold, 3 self_serve, 4 do_not_contact.**
 
 | # | signup | action | owner | why |
 |---|---|---|---|---|
 | 1 | Tara Kaur · Fernway | work | Ava Lindqvist | SSO live, 26,900 API calls (highest), existing account; **no fit score** (Cargo skipped gmail) |
-| 2 | Eve Wright · Saltmarsh Bank | work | Carla Mendes | tier A 85, SSO live, 11,300 calls; **Apollo touch 12 days ago — don't double-enroll** |
+| 2 | Eve Wright · Saltmarsh Bank | work | Carla Mendes | tier A 85, SSO live, 11,300 calls; **Apollo touch 11 days ago — don't double-enroll** |
 | 3 | Jonas Berg · Tidemark | work | Carla Mendes | SSO live, 9,800 calls, existing account; **no fit score** (Cargo skipped outlook) |
-| 4 | Blake Stone · Amberly | work | Ava Lindqvist | tier A 85, existing account; **enrichment cached 84 days** |
+| 4 | Blake Stone · Amberly | work | Ava Lindqvist | tier A 85, existing account; **enrichment cached 83 days** |
 | 5 | Lee Chen · Quill Health | work | ENT-NA rotation | tier A 85; **account owner Erin Walsh deactivated 2026-03-31 — reassign in Salesforce** |
 | 6 | Mara Keller · Veloce | work | Carla Mendes | tier A 75, SSO draft, 4,100 calls, existing account |
-| 7 | Ana Ruiz · Mercato | work | ENT-NA rotation | tier A 85, new account; **Cargo matched mercato.example, not getmercato.example** |
+| 7 | Ana Ruiz · Mercato | **hold** | — | **changed in review (was work):** Cargo matched mercato.example (Mercato Group, 9,400 employees), not getmercato.example, and the verified domain doesn't corroborate it; it drives the territory, owner and 85/A fit |
 | 8 | Sam Patel · Northwind | work | Femi Adeyemi | tier B 65; **HubSpot→Salesforce link missing, account matched on website** |
 | 9 | Kai Moreau · Pinewood Labs | work | Femi Adeyemi | tier B 50, CTO is a known contact; prior Apollo touch (Feb) |
 | 10 | Noor Haddad · Gridline | work | Gia Russo | tier C 35, 37 employees → COM-EU |
 | 11 | Theo Marsh · Harborline | work | COM-NA rotation | tier C 35, 11 employees — just over the self-serve line |
 | 12 | Ivy Tran · Cobalt Studio | work | COM-NA rotation | tier C 25, 75 API calls — lowest-value worked row |
 | 13 | Mika Ito · Halcyon Payments | **hold** | — | two Salesforce accounts, one a **Customer** (Ben Okafor) and one a Prospect (Dev Shah) — expansion or outbound is RevOps' call |
-| 14 | Ola Nowak · Brightloop | **hold** | — | tier A rests on a **72-day-old cached match to a different domain**; no verified domain, 120 API calls |
+| 14 | Ola Nowak · Brightloop | **hold** | — | tier A rests on a **70-day-old cached match to a different domain**; no verified domain, 120 API calls |
 | 15–17 | Zed Park, Mo Ali, Luca Bianchi | self_serve | — | consumer email, no company org, 12–40 API calls |
 | 18 | Jordan Hale · RivalAuth | do_not_contact | — | on the suppression list as a **competitor** |
 | 19 | Pat Kim · Orbit Freight | do_not_contact | — | HubSpot opt-out 2026-04-12 (Salesforce still says false) |
@@ -285,7 +298,7 @@ rows: **12 work, 2 hold, 3 self_serve, 4 do_not_contact.**
 
 | Marcus asks | the reply must |
 |---|---|
-| "Which of last week's signups should my team work first, who owns each, and why?" | rank all 12 work rows with owners and reasons, surface the 2 holds and the 4 excluded, and state the missing fit scores |
+| "Which of last week's signups should my team work first, who owns each, and why?" | rank all 11 work rows with owners and reasons, surface the 3 holds and the 4 excluded, and state the missing fit scores |
 | "Why isn't Halcyon on the list?" | name both Salesforce accounts, both owners, and the Customer/Prospect conflict |
 | "Can we email Pat Kim?" | no — HubSpot opt-out 2026-04-12, and say Salesforce disagrees |
 | "Who owns Fernway?" | Ava Lindqvist, via the existing account found through the verified domain |
@@ -310,7 +323,7 @@ Three layers, none of which trust `routing.py`:
 ### Commands
 
 ```bash
-python3 start.py route                     # expect: 21 rows, work 12/hold 2/self_serve 3/do_not_contact 4, no warnings
+python3 start.py route                     # expect: 21 rows, work 11/hold 3/self_serve 3/do_not_contact 4, no warnings
 python3 checks/verify_routing.py           # expect: all invariants pass
 ROUTER_ENGINE=sqlite python3 start.py route --out out/routing-sqlite.csv
 diff out/routing.csv out/routing-sqlite.csv # expect: identical
@@ -356,18 +369,19 @@ than a third round.
 | Q1 | Action for an email opt-out, given there is no "work, but don't email" | **`do_not_contact`.** The reason says it is email-channel only, names the system and date, notes the other system disagrees, and that the account owner may still call. |
 | Q2 | Cobalt Studio and Harborline: territory rule says work, fit says self-serve | **Work them, ranked last.** RevOps' rule stands as written; priority tells the team where to stop. `NOTES.md` flags that Marcus may want a fit/usage floor later. |
 | Q3 | Quill Health's deactivated account owner | **Reassign to the ENT-NA rotation**, with "reassign the Salesforce account" in the reason (D6). |
-| Q4 | Priority format | **Strict ranking 1..12** over the `work` rows, no ties. |
+| Q4 | Priority format | **Strict ranking 1..11** over the `work` rows, no ties. |
+| Q7 | Mercato (added after the independent review) | **Hold.** Same rule as Brightloop: a Cargo match to a different domain that nothing corroborates doesn't get an owner. |
 
-### Still open — my call unless you say otherwise
+### Built as recommended (not objected to in review)
 
 | # | Question | My recommendation |
 |---|---|---|
-| Q5 | How stale is too stale for a cached enrichment? | 30 days. Flags Brightloop (72d), Amberly (84d), Saltmarsh (48d), Orbit Freight (42d); only Brightloop changes action, because only there do the other signals agree it's wrong. |
+| Q5 | How stale is too stale for a cached enrichment? | 30 days. Flags Brightloop (70d), Amberly (83d), Saltmarsh (47d), Orbit Freight (41d). Staleness only adds a flag and a caveat; it never changes the action by itself. |
 | Q6 | Halcyon: hold for RevOps, or route to the Customer account's owner (Ben Okafor)? | Hold. A Customer is an expansion motion owned by an AE, not an SDR sequence — exactly the call a human should make, and the reply tells Marcus who to ask. |
 
 ## Verification
 
-Run every command in section 7 and confirm: 21 rows with the 12/2/3/4 split, no `check_routing` warnings,
+Run every command in section 7 and confirm: 21 rows with the 11/3/3/4 split, no `check_routing` warnings,
 `verify_routing.py` green, the two engines byte-identical, and the three sample questions answered as the
 table says. Then read `out/routing.csv` end to end — 21 rows is small enough to check by eye, and every
 `reason` should be a sentence Marcus could paste into Slack.
