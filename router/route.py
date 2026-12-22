@@ -1,4 +1,12 @@
-"""The routing table. This is one of the two files to edit (router/handler.py is the other).
+"""BIG PICTURE
+This file is the thin CSV half of the router. It makes no decisions of its own.
+  1. `python3 start.py route` calls route(ctx).
+  2. route() asks router/routing.py (decide_all) for every signup's decision.
+  3. It turns each decision into one dict: the five required columns plus company, tier, fit_score and flags.
+  4. The kit writes those dicts to out/routing.csv, and the `work` rows are what the sequences use.
+router/handler.py reads the same decide_all(), so the chat reply and this CSV can never disagree.
+
+The routing table. This is one of the two files to edit (router/handler.py is the other).
 
 `python3 start.py route` calls route(ctx) in a fresh process and writes what it returns to
 out/routing.csv. Return one dict per signup with these keys (extra keys become extra columns):
