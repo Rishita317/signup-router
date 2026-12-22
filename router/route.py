@@ -16,15 +16,18 @@ out/routing.csv. Return one dict per signup with these keys (extra keys become e
 Sequences go to the rows marked `work`. ctx is the same as in router/handler.py: ctx.db.query(sql, params),
 ctx.catalog, ctx.today, ctx.now. print() output is shown when the command finishes.
 
-The starter below only shows that the plumbing works. Replace it with something useful.
+The decisions themselves live in router/routing.py, which router/handler.py also uses, so the reply and
+this table can't disagree.
 """
 
 from __future__ import annotations
 
 from router.kit import Context
+from router.routing import decide_all
 
 
 def route(ctx: Context) -> list[dict]:
-    signups = ctx.db.query("select signup_id from product_signups order by signed_up_at")
-    return [{"signup_id": s["signup_id"], "action": "hold", "owner": "", "priority": "",
-             "reason": "not routed yet"} for s in signups]
+    return [{"signup_id": d.signup_id, "action": d.action, "owner": d.owner, "priority": d.priority,
+             "reason": d.reason, "company": d.company, "tier": d.tier,
+             "fit_score": "" if d.fit_score is None else d.fit_score, "flags": ";".join(d.flags)}
+            for d in decide_all(ctx)]
